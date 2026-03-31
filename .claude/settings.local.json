@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /Users/gokulkrishh/Codelabs/2026-election-manifestos-comparison -maxdepth 3 -type f \\\\\\(-name package.json -o -name README* -o -name Makefile -o -name CLAUDE.md -o -name AGENTS.md -o -name .env* -o -name *.toml -o -name *.mod -o -name *.xml -o -name .eslintrc* -o -name .cursorrules -o -name *.rules -o -name .github/workflows/* -o -name .mcp.json \\\\\\))",
+      "Bash(git config:*)",
+      "Bash(python3 -c \"import PyPDF2; print\\(''PyPDF2 available''\\)\")",
+      "Bash(python3 -c \"import pypdf; print\\(''pypdf available''\\)\")",
+      "Bash(python3 -c \"import fitz; print\\(''pymupdf available''\\)\")",
+      "WebFetch(domain:www.dmk.in)",
+      "WebFetch(domain:aiadmk.com)",
+      "WebFetch(domain:makkalarasu.in)",
+      "WebSearch",
+      "Bash(mdls:*)",
+      "Bash(pnpm --version)",
+      "Bash(brew list:*)",
+      "Bash(pdftotext \"AIADMK-Election-Manifesto-Assembly-General-Election-2026.pdf\" -)",
+      "Bash(pdftotext /Users/gokulkrishh/Codelabs/2026-election-manifestos-comparison/data/DMK_Manifesto_2026_d601f15181.pdf -)",
+      "Bash(pdftotext:*)",
+      "Bash(python3:*)",
+      "Bash(pdftohtml -enc UTF-8 \"AIADMK-Election-Manifesto-Assembly-General-Election-2026.pdf\" /tmp/aiadmk_output)",
+      "Bash(ls -lh /tmp/aiadmk_output*.html)",
+      "Bash(grep -E [0-9]+)",
+      "Bash(cp:*)",
+      "Bash(pnpm create:*)"
+    ]
+  }
+}
