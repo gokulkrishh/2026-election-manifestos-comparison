@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Next.js + TypeScript web app for comparing 2026 Indian election manifestos. Features: side-by-side party manifesto comparison, AI-powered analysis/summarization, and data visualization of party positions.
+Next.js 15 + TypeScript web app comparing 2026 Tamil Nadu election manifestos (DMK, AIADMK, NTK). Uses shadcn/ui + Recharts for data visualization. Editorial design with Playfair Display + Outfit fonts. Package manager: bun.
 
 ## Commands
 
-- `pnpm dev` — start dev server
-- `pnpm build` — production build
-- `pnpm lint` — run linter
+- `bun dev` — start dev server
+- `bun run build` — production build
+- `bun run lint` — run linter
 
 ## Code Standards
 
@@ -22,16 +22,20 @@ Next.js + TypeScript web app for comparing 2026 Indian election manifestos. Feat
 ## Styling
 
 - Tailwind CSS for all styling
-- No custom fonts or large aesthetic changes unless explicitly requested
+- Playfair Display for headings (`font-heading`), Outfit for body (`font-sans`), Geist Mono for data
 - Keep UI changes scoped to what was asked
 
-## Data & AI Integration
+## Data Structure
 
-- Manifesto data should be structured by party and topic for easy comparison
-- When working with AI analysis features, keep prompts and data processing logic in separate utility files
-- Handle large manifesto text content efficiently — avoid loading all manifesto data on the client at once
+- Manifesto data in `data/manifestos.ts` — promises organized by party and category
+- Cost estimates in `data/cost-estimates.ts` — based on TN budget Rs. 4.5L cr, GDP Rs. 25L cr
+- Analyst scores in `data/scores.ts` — 5 dimensions scored 1-10
+- Categories in `data/categories.ts` — party colors, category labels
+- PDF source manifestos in `public/data/`
 
 ## Project Structure
 
-- This is a single Next.js project (not a monorepo)
-- Subdirectory CLAUDE.md files can be added for module-specific instructions if the project grows
+- Single Next.js project (not a monorepo)
+- `components/` — one file per dashboard section (analyst-scores, cost-estimation, etc.)
+- `data/` — TypeScript data files with structured manifesto analysis
+- Party colors: DMK=#e11d48 (red), AIADMK=#16a34a (green), NTK=#d97706 (amber)
