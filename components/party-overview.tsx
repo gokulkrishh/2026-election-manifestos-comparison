@@ -1,26 +1,16 @@
+"use client";
+
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { manifestoData } from "@/data/manifestos";
-import { PARTY_COLORS, PARTY_FULL_NAMES, type PartyKey } from "@/data/categories";
+import { PARTY_COLORS, type PartyKey } from "@/data/categories";
 import { getOverallScore } from "@/data/scores";
 import { getTotalAnnualCost, getCostAsPercentOfBudget } from "@/data/cost-estimates";
-
-const partyHighlights: Record<PartyKey, { headline: string; amount: string }> = {
-  DMK: {
-    headline: "Rs. 2,000/mo to 1.31cr women",
-    amount: "Rs. 31,440 cr/yr",
-  },
-  AIADMK: {
-    headline: "Rs. 2,000/mo + free fridges",
-    amount: "Rs. 48,000 cr/yr",
-  },
-  NTK: {
-    headline: "ZERO freebies — Jobs & self-reliance",
-    amount: "Rs. 0 freebie cost",
-  },
-};
+import { useI18n } from "@/lib/i18n";
 
 export function PartyOverview() {
+  const { t } = useI18n();
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {(["DMK", "AIADMK", "NTK"] as const).map((party) => {
@@ -29,7 +19,7 @@ export function PartyOverview() {
         const score = getOverallScore(party);
         const annualCost = getTotalAnnualCost(party);
         const budgetPct = getCostAsPercentOfBudget(party);
-        const highlight = partyHighlights[party];
+        const highlight = t.partyOverview.highlights[party];
 
         return (
           <Card
@@ -50,7 +40,7 @@ export function PartyOverview() {
                     {party}
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    {PARTY_FULL_NAMES[party]}
+                    {t.partyFullNames[party]}
                   </p>
                 </div>
                 <div
@@ -64,10 +54,10 @@ export function PartyOverview() {
             <CardContent className="pt-4 pb-5 px-5 space-y-3">
               <div className="flex items-center gap-2">
                 <Badge variant="secondary" className="font-mono text-xs">
-                  {promises.length} promises
+                  {promises.length} {t.common.promises}
                 </Badge>
                 <Badge variant="outline" className="font-mono text-xs">
-                  {budgetPct}% of budget
+                  {budgetPct}% {t.common.ofBudget}
                 </Badge>
               </div>
 
@@ -76,7 +66,7 @@ export function PartyOverview() {
                 style={{ backgroundColor: colors.bg }}
               >
                 <p className="text-xs uppercase tracking-wide text-stone-500 mb-1">
-                  Top Freebie
+                  {t.common.topFreebie}
                 </p>
                 <p className="text-sm font-semibold leading-snug">
                   {highlight.headline}
@@ -91,13 +81,13 @@ export function PartyOverview() {
 
               <div className="flex justify-between text-xs text-stone-500 pt-1">
                 <span>
-                  Annual cost:{" "}
+                  {t.common.annualCost}{" "}
                   <span className="font-mono font-semibold text-stone-700">
                     Rs. {(annualCost / 100).toFixed(0)}K cr
                   </span>
                 </span>
                 <span>
-                  Score:{" "}
+                  {t.common.score}{" "}
                   <span className="font-mono font-semibold text-stone-700">
                     {score}/10
                   </span>

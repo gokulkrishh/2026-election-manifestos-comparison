@@ -1,65 +1,30 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PARTY_COLORS } from "@/data/categories";
+import { useI18n } from "@/lib/i18n";
 
-type WelfareRow = {
-  area: string;
-  dmk: { approach: string; strength: "strong" | "moderate" | "weak" | "none" };
-  aiadmk: {
-    approach: string;
-    strength: "strong" | "moderate" | "weak" | "none";
-  };
-  ntk: { approach: string; strength: "strong" | "moderate" | "weak" | "none" };
+const strengthMap: Record<number, "strong" | "moderate" | "weak" | "none"> = {
+  0: "strong",
+  1: "moderate",
+  2: "weak",
+  3: "moderate",
+  4: "moderate",
+  5: "strong",
+  6: "weak",
+  7: "none",
 };
 
-const welfareMatrix: WelfareRow[] = [
-  {
-    area: "Women",
-    dmk: { approach: "Rs. 2K/mo cash (~Rs. 31,000 cr/yr debt)", strength: "moderate" },
-    aiadmk: { approach: "Free two-wheelers + housing (creates dependency)", strength: "moderate" },
-    ntk: { approach: "50-50 candidates + economic self-reliance + govt procurement", strength: "strong" },
-  },
-  {
-    area: "Farmers",
-    dmk: { approach: "Price support + crop insurance + irrigation", strength: "moderate" },
-    aiadmk: { approach: "Fixed procurement + GST reduction", strength: "moderate" },
-    ntk: { approach: "Farmer sets own price + cold storage + natural farming + 261 TMC water", strength: "strong" },
-  },
-  {
-    area: "Jobs",
-    dmk: { approach: "50L jobs target (vague — how?)", strength: "weak" },
-    aiadmk: { approach: "150-day MGNREGA (temporary labor)", strength: "weak" },
-    ntk: { approach: "85% local jobs + land-based industries + skill centers every block", strength: "strong" },
-  },
-  {
-    area: "Students",
-    dmk: { approach: "Free breakfast + skill training + R&D fund", strength: "moderate" },
-    aiadmk: { approach: "STEM centers + stipends + intl partnerships", strength: "moderate" },
-    ntk: { approach: "Knowledge Capital + vocational training every block + Tamil medium quality", strength: "strong" },
-  },
-  {
-    area: "Healthcare",
-    dmk: { approach: "Mobile clinics + CM insurance + diagnostics", strength: "moderate" },
-    aiadmk: { approach: "2K health centers + free IVF + cancer machines", strength: "moderate" },
-    ntk: { approach: "Siddha + modern medicine + drug/alcohol eradication", strength: "moderate" },
-  },
-  {
-    area: "Fishers",
-    dmk: { approach: "Rs. 12K ban relief (cash)", strength: "moderate" },
-    aiadmk: { approach: "Rs. 25L widow comp + Rs. 2.5K pension", strength: "moderate" },
-    ntk: { approach: "Port/maritime development — long-term livelihood", strength: "strong" },
-  },
-  {
-    area: "Anti-Corruption",
-    dmk: { approach: "75% MLAs have criminal cases. 27 custodial deaths.", strength: "none" },
-    aiadmk: { approach: "Sasikala convicted. Palaniswami relative raided.", strength: "weak" },
-    ntk: { approach: "Zero cases. Clean candidates. Anti-corruption governance.", strength: "strong" },
-  },
-  {
-    area: "State Debt",
-    dmk: { approach: "Rs. 4L cr new debt. Freebies add Rs. 1L cr/yr.", strength: "none" },
-    aiadmk: { approach: "Universal cash + goods = Rs. 1.2L cr year-one cost", strength: "none" },
-    ntk: { approach: "ZERO freebies. Revenue-generating economy. No new debt.", strength: "strong" },
-  },
+// Strength data per row (dmk, aiadmk, ntk)
+const strengthData: Array<["strong" | "moderate" | "weak" | "none", "strong" | "moderate" | "weak" | "none", "strong" | "moderate" | "weak" | "none"]> = [
+  ["moderate", "moderate", "strong"],  // Women
+  ["moderate", "moderate", "strong"],  // Farmers
+  ["weak", "weak", "strong"],          // Jobs
+  ["moderate", "moderate", "strong"],  // Students
+  ["moderate", "moderate", "moderate"], // Healthcare
+  ["moderate", "moderate", "strong"],  // Fishers
+  ["none", "weak", "strong"],          // Anti-Corruption
+  ["none", "none", "strong"],          // State Debt
 ];
 
 const strengthColors = {
@@ -77,19 +42,20 @@ const strengthDots = {
 };
 
 export function WelfareMatrix() {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Approach Comparison Matrix
+          {t.welfareMatrix.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          How each party approaches key areas. Note: &quot;strong on freebies&quot; is
-          not the same as &quot;strong governance&quot; — TN is Rs. 10 lakh crore in debt, Rs. 4 lakh crore from DMK alone.{" "}
-          <span className="font-mono">{"\u25CF\u25CF\u25CF"}</span> = strong,{" "}
-          <span className="font-mono">{"\u25CF\u25CF\u25CB"}</span> = moderate,{" "}
-          <span className="font-mono">{"\u25CF\u25CB\u25CB"}</span> = weak,{" "}
-          <span className="font-mono">{"\u25CB\u25CB\u25CB"}</span> = not addressed.
+          {t.welfareMatrix.subtitle}{" "}
+          <span className="font-mono">{"\u25CF\u25CF\u25CF"}</span> = {t.welfareMatrix.legend.strong},{" "}
+          <span className="font-mono">{"\u25CF\u25CF\u25CB"}</span> = {t.welfareMatrix.legend.moderate},{" "}
+          <span className="font-mono">{"\u25CF\u25CB\u25CB"}</span> = {t.welfareMatrix.legend.weak},{" "}
+          <span className="font-mono">{"\u25CB\u25CB\u25CB"}</span> = {t.welfareMatrix.legend.none}.
         </p>
       </CardHeader>
       <CardContent className="overflow-x-auto">
@@ -97,7 +63,7 @@ export function WelfareMatrix() {
           {/* Header */}
           <div className="grid grid-cols-4 gap-3 pb-2 border-b-2 border-stone-300">
             <div className="text-sm font-semibold text-stone-700">
-              Welfare Area
+              {t.welfareMatrix.welfareArea}
             </div>
             <div
               className="text-sm font-bold text-center"
@@ -120,33 +86,36 @@ export function WelfareMatrix() {
           </div>
 
           {/* Rows */}
-          {welfareMatrix.map((row) => (
-            <div
-              key={row.area}
-              className="grid grid-cols-4 gap-3 items-stretch"
-            >
-              <div className="flex items-center text-sm font-medium text-stone-700">
-                {row.area}
-              </div>
-              {(
-                [
-                  ["dmk", row.dmk],
-                  ["aiadmk", row.aiadmk],
-                  ["ntk", row.ntk],
-                ] as const
-              ).map(([key, cell]) => (
-                <div
-                  key={key}
-                  className={`rounded-md border p-2.5 ${strengthColors[cell.strength]}`}
-                >
-                  <div className="text-xs font-mono mb-1">
-                    {strengthDots[cell.strength]}
-                  </div>
-                  <p className="text-xs leading-snug">{cell.approach}</p>
+          {t.welfareMatrix.rows.map((row, idx) => {
+            const [dmkStrength, aiadmkStrength, ntkStrength] = strengthData[idx];
+            const cells = [
+              { key: "dmk", text: row.dmk, strength: dmkStrength },
+              { key: "aiadmk", text: row.aiadmk, strength: aiadmkStrength },
+              { key: "ntk", text: row.ntk, strength: ntkStrength },
+            ];
+
+            return (
+              <div
+                key={row.area}
+                className="grid grid-cols-4 gap-3 items-stretch"
+              >
+                <div className="flex items-center text-sm font-medium text-stone-700">
+                  {row.area}
                 </div>
-              ))}
-            </div>
-          ))}
+                {cells.map((cell) => (
+                  <div
+                    key={cell.key}
+                    className={`rounded-md border p-2.5 ${strengthColors[cell.strength]}`}
+                  >
+                    <div className="text-xs font-mono mb-1">
+                      {strengthDots[cell.strength]}
+                    </div>
+                    <p className="text-xs leading-snug">{cell.text}</p>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       </CardContent>
     </Card>

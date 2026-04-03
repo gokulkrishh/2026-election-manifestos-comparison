@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/chart";
 import { majorFreebies, TN_FISCAL } from "@/data/cost-estimates";
 import { PARTY_COLORS } from "@/data/categories";
+import { useI18n } from "@/lib/i18n";
 
 const chartConfig = {
   cost: { label: "Cost (Rs. crore)" },
@@ -41,17 +42,17 @@ function getTopCosts() {
 }
 
 export function CostEstimation() {
+  const { t } = useI18n();
   const data = getTopCosts();
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Top 10 Recurring Annual Costs
+          {t.costEstimation.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Estimated annual cost of major recurring promises (in Rs. crore).
-          Dashed line = TN annual state revenue (Rs. 2.5 lakh crore).
+          {t.costEstimation.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -95,7 +96,7 @@ export function CostEstimation() {
               strokeDasharray="6 4"
               strokeWidth={1.5}
               label={{
-                value: "State Revenue",
+                value: t.common.stateRevenue,
                 position: "top",
                 fontSize: 11,
                 fill: "#78716c",
@@ -133,11 +134,11 @@ export function CostEstimation() {
                   Rs. {(total / 1000).toFixed(0)}K cr
                 </p>
                 <p className="text-xs text-stone-500">
-                  recurring/year
+                  {t.common.recurringYear}
                 </p>
                 {oneTime > 0 && (
                   <p className="text-xs text-stone-400 mt-1">
-                    + Rs. {oneTime.toLocaleString()} cr one-time
+                    + Rs. {oneTime.toLocaleString()} cr {t.common.oneTime}
                   </p>
                 )}
               </div>

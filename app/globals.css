@@ -101,4 +101,7 @@
   html {
     @apply font-sans;
   }
+  html[lang="ta"] {
+    font-family: var(--font-tamil), var(--font-outfit), sans-serif;
+  }
 }

@@ -1,24 +1,26 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PARTY_COLORS, type PartyKey } from "@/data/categories";
 import {
   criminalRecords,
-  brokenPromises,
   fulfillmentRates,
   candidateData,
-  ntkCommunityRepresentation,
 } from "@/data/governance";
+import { useI18n } from "@/lib/i18n";
 
 function CriminalCasesSection() {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Criminal Cases Against MLAs
+          {t.accountability.criminalCases.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Association for Democratic Reforms (ADR) data. 62% of all TN MLAs have
-          criminal cases.
+          {t.accountability.criminalCases.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -53,20 +55,22 @@ function CriminalCasesSection() {
                 </p>
                 <p className="text-xs text-stone-500 mt-1">
                   {record.totalMLAsWithCases > 0
-                    ? `${record.totalMLAsWithCases} of ${record.totalMLAs} MLAs with cases`
+                    ? t.common.mlasWithCases
+                        .replace("{count}", String(record.totalMLAsWithCases))
+                        .replace("{total}", String(record.totalMLAs))
                     : record.source}
                 </p>
                 {record.totalCases > 0 && (
                   <div className="mt-2 space-y-1 text-xs text-stone-600">
                     <p>
-                      Total cases:{" "}
+                      {t.common.totalCases}{" "}
                       <span className="font-mono font-bold">
                         {record.totalCases.toLocaleString()}
                       </span>
                     </p>
                     {record.seriousCharges > 0 && (
                       <p>
-                        Serious charges:{" "}
+                        {t.common.seriousCases}{" "}
                         <span className="font-mono font-bold text-red-700">
                           {record.seriousCharges}
                         </span>
@@ -74,7 +78,7 @@ function CriminalCasesSection() {
                     )}
                     {record.murderCharges > 0 && (
                       <p>
-                        Murder charges:{" "}
+                        {t.common.murderCharges}{" "}
                         <span className="font-mono font-bold text-red-700">
                           {record.murderCharges}
                         </span>
@@ -91,23 +95,22 @@ function CriminalCasesSection() {
   );
 }
 
-// Corruption section removed — user decided not to name individual politicians
-
 function BrokenPromisesSection() {
+  const { t } = useI18n();
+
   const grouped = {
-    DMK: brokenPromises.filter((p) => p.party === "DMK"),
-    AIADMK: brokenPromises.filter((p) => p.party === "AIADMK"),
+    DMK: t.accountability.brokenPromiseData.DMK,
+    AIADMK: t.accountability.brokenPromiseData.AIADMK,
   };
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Broken & Repeated Promises
+          {t.accountability.brokenPromises.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Promises from past elections that were never fulfilled or quietly
-          dropped. NTK has no prior track record (first major election).
+          {t.accountability.brokenPromises.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -129,11 +132,11 @@ function BrokenPromisesSection() {
                 </div>
                 <div className="flex gap-3 mb-3 text-xs">
                   <div className="bg-stone-100 rounded px-2 py-1">
-                    Self-claimed:{" "}
+                    {t.common.selfClaimed}{" "}
                     <span className="font-mono font-bold">{rate.claimed}%</span>
                   </div>
                   <div className="bg-red-50 text-red-700 rounded px-2 py-1">
-                    Opposition says:{" "}
+                    {t.common.oppositionSays}{" "}
                     <span className="font-mono font-bold">
                       {rate.opposition}%
                     </span>
@@ -178,6 +181,7 @@ function BrokenPromisesSection() {
 }
 
 function CandidateSection() {
+  const { t } = useI18n();
   const ntk = candidateData.NTK;
   if (!ntk) return null;
 
@@ -188,11 +192,10 @@ function CandidateSection() {
     >
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Candidate Representation — NTK
+          {t.accountability.candidates.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Only party with announced full candidate list. DMK and AIADMK data not
-          yet available.
+          {t.accountability.candidates.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -201,26 +204,26 @@ function CandidateSection() {
             <p className="font-mono text-3xl font-bold text-green-700">
               {ntk.total}
             </p>
-            <p className="text-xs text-stone-500 mt-1">Total Candidates</p>
+            <p className="text-xs text-stone-500 mt-1">{t.common.totalCandidates}</p>
           </div>
           <div className="text-center p-3 bg-blue-50 rounded-lg">
             <p className="font-mono text-3xl font-bold text-blue-700">
               {ntk.men}
             </p>
-            <p className="text-xs text-stone-500 mt-1">Men</p>
+            <p className="text-xs text-stone-500 mt-1">{t.common.men}</p>
           </div>
           <div className="text-center p-3 bg-pink-50 rounded-lg">
             <p className="font-mono text-3xl font-bold text-pink-700">
               {ntk.women}
             </p>
-            <p className="text-xs text-stone-500 mt-1">Women</p>
+            <p className="text-xs text-stone-500 mt-1">{t.common.women}</p>
           </div>
         </div>
         <p className="text-xs font-mono uppercase tracking-wide text-stone-500 mb-2 mt-4">
-          Community-wise Social Representation
+          {t.accountability.candidates.communityTitle}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {ntkCommunityRepresentation.map((c) => (
+          {t.accountability.communityData.map((c) => (
             <div
               key={c.community}
               className="rounded border border-green-200 bg-green-50 p-2.5"
@@ -233,8 +236,7 @@ function CandidateSection() {
           ))}
         </div>
         <p className="text-xs text-stone-500 mt-3">
-          Selection based on social representation, not caste dominance — giving
-          voice to communities traditionally ignored by Dravidian parties.
+          {t.accountability.candidates.selectionNote}
         </p>
       </CardContent>
     </Card>

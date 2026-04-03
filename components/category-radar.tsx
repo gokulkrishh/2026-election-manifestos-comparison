@@ -17,10 +17,10 @@ import {
 import { manifestoData } from "@/data/manifestos";
 import {
   CATEGORIES,
-  CATEGORY_LABELS,
   PARTY_COLORS,
   type Category,
 } from "@/data/categories";
+import { useI18n } from "@/lib/i18n";
 
 const chartConfig = {
   DMK: { label: "DMK", color: PARTY_COLORS.DMK.primary },
@@ -28,31 +28,28 @@ const chartConfig = {
   NTK: { label: "NTK", color: PARTY_COLORS.NTK.primary },
 } satisfies ChartConfig;
 
-function getCategoryData() {
-  return CATEGORIES.map((cat: Category) => ({
-    category:
-      CATEGORY_LABELS[cat].length > 16
-        ? CATEGORY_LABELS[cat].slice(0, 14) + "..."
-        : CATEGORY_LABELS[cat],
-    fullCategory: CATEGORY_LABELS[cat],
-    DMK: manifestoData.DMK.filter((p) => p.category === cat).length,
-    AIADMK: manifestoData.AIADMK.filter((p) => p.category === cat).length,
-    NTK: manifestoData.NTK.filter((p) => p.category === cat).length,
-  }));
-}
-
 export function CategoryRadar() {
-  const data = getCategoryData();
+  const { t } = useI18n();
+
+  const data = CATEGORIES.map((cat: Category) => {
+    const label = t.categoryLabels[cat];
+    return {
+      category: label.length > 16 ? label.slice(0, 14) + "..." : label,
+      fullCategory: label,
+      DMK: manifestoData.DMK.filter((p) => p.category === cat).length,
+      AIADMK: manifestoData.AIADMK.filter((p) => p.category === cat).length,
+      NTK: manifestoData.NTK.filter((p) => p.category === cat).length,
+    };
+  });
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Promise Distribution by Category
+          {t.categoryRadar.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Number of promises each party makes per policy area. Shows where each
-          party focuses its attention.
+          {t.categoryRadar.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -106,7 +103,7 @@ export function CategoryRadar() {
 
           <div className="space-y-2">
             <p className="text-xs font-mono uppercase tracking-wide text-stone-500 mb-3">
-              Category Breakdown
+              {t.categoryRadar.breakdownTitle}
             </p>
             {data.map((row) => (
               <div

@@ -16,11 +16,11 @@ import {
 } from "@/components/ui/chart";
 import {
   partyScores,
-  SCORE_LABELS,
   getOverallScore,
-  analystCommentary,
 } from "@/data/scores";
 import { PARTY_COLORS } from "@/data/categories";
+import { useI18n } from "@/lib/i18n";
+import type { ScoreDimension } from "@/data/scores";
 
 const chartConfig = {
   DMK: { label: "DMK", color: PARTY_COLORS.DMK.primary },
@@ -28,27 +28,23 @@ const chartConfig = {
   NTK: { label: "NTK", color: PARTY_COLORS.NTK.primary },
 } satisfies ChartConfig;
 
-function getRadarData() {
-  const dimensions = Object.keys(SCORE_LABELS) as Array<
-    keyof typeof SCORE_LABELS
-  >;
-  return dimensions.map((dim) => ({
-    dimension: SCORE_LABELS[dim],
+export function AnalystScores() {
+  const { t } = useI18n();
+
+  const dimensions = Object.keys(t.analystScores.dimensions) as ScoreDimension[];
+  const data = dimensions.map((dim) => ({
+    dimension: t.analystScores.dimensions[dim],
     DMK: partyScores.DMK.find((s) => s.dimension === dim)?.score ?? 0,
     AIADMK: partyScores.AIADMK.find((s) => s.dimension === dim)?.score ?? 0,
     NTK: partyScores.NTK.find((s) => s.dimension === dim)?.score ?? 0,
   }));
-}
-
-export function AnalystScores() {
-  const data = getRadarData();
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
       <Card className="lg:col-span-3">
         <CardHeader>
           <CardTitle className="font-heading text-xl">
-            Analyst Scoring — 5 Dimensions
+            {t.analystScores.title}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -125,7 +121,7 @@ export function AnalystScores() {
             </CardHeader>
             <CardContent className="px-4 py-3">
               <p className="text-xs text-stone-600 leading-relaxed">
-                {analystCommentary[party]}
+                {t.analystScores.commentary[party]}
               </p>
             </CardContent>
           </Card>

@@ -15,21 +15,23 @@ import {
   TN_FISCAL,
 } from "@/data/cost-estimates";
 import { PARTY_COLORS, type PartyKey } from "@/data/categories";
-
-const chartConfig = {
-  freebies: { label: "Freebie Cost" },
-  remaining: { label: "Remaining Budget" },
-} satisfies ChartConfig;
+import { useI18n } from "@/lib/i18n";
 
 function BudgetDonut({ party }: { party: PartyKey }) {
+  const { t } = useI18n();
   const cost = getTotalAnnualCost(party);
   const budgetPct = getCostAsPercentOfBudget(party);
   const gdpPct = getCostAsPercentOfGDP(party);
   const remaining = Math.max(TN_FISCAL.stateBudget2025 - cost, 0);
 
+  const chartConfig = {
+    freebies: { label: t.budgetImpact.freebieCost },
+    remaining: { label: t.budgetImpact.remaining },
+  } satisfies ChartConfig;
+
   const data = [
-    { name: "Freebie Cost", value: cost, fill: PARTY_COLORS[party].primary },
-    { name: "Remaining", value: remaining, fill: "#e7e5e4" },
+    { name: t.budgetImpact.freebieCost, value: cost, fill: PARTY_COLORS[party].primary },
+    { name: t.budgetImpact.remaining, value: remaining, fill: "#e7e5e4" },
   ];
 
   return (
@@ -71,9 +73,9 @@ function BudgetDonut({ party }: { party: PartyKey }) {
       </ChartContainer>
       <div className="mt-2 space-y-1">
         <p className="font-mono text-2xl font-bold">{budgetPct}%</p>
-        <p className="text-xs text-stone-500">of state budget</p>
+        <p className="text-xs text-stone-500">{t.common.ofStateBudget}</p>
         <p className="text-xs text-stone-400">
-          {gdpPct}% of GDP | Rs. {(cost / 1000).toFixed(0)}K cr/yr
+          {gdpPct}% {t.common.ofGDP} | Rs. {(cost / 1000).toFixed(0)}K cr/yr
         </p>
       </div>
     </div>
@@ -81,15 +83,16 @@ function BudgetDonut({ party }: { party: PartyKey }) {
 }
 
 export function BudgetImpact() {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="font-heading text-xl">
-          Budget Impact Analysis
+          {t.budgetImpact.title}
         </CardTitle>
         <p className="text-sm text-stone-500">
-          Recurring annual freebie cost as a percentage of TN&apos;s Rs. 4.5 lakh
-          crore state budget and Rs. 25 lakh crore GDP.
+          {t.budgetImpact.subtitle}
         </p>
       </CardHeader>
       <CardContent>
@@ -100,13 +103,8 @@ export function BudgetImpact() {
         </div>
         <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
           <p className="text-xs text-amber-800 leading-relaxed">
-            <span className="font-bold">Analyst Note:</span> These estimates
-            cover only the major recurring schemes. Actual fiscal impact would
-            depend on phased implementation, revenue growth, and central funding.
-            NTK estimates are particularly rough as their manifesto focuses on
-            structural reforms rather than direct cash schemes. All parties&apos;
-            promises significantly exceed the state&apos;s current welfare
-            allocation of ~Rs. 80,000 crore.
+            <span className="font-bold">{t.budgetImpact.analystNoteLabel}</span>{" "}
+            {t.budgetImpact.analystNote}
           </p>
         </div>
       </CardContent>

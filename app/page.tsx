@@ -1,3 +1,5 @@
+"use client";
+
 import { Header } from "@/components/header";
 import { PartyOverview } from "@/components/party-overview";
 import { AnalystScores } from "@/components/analyst-scores";
@@ -8,6 +10,7 @@ import { WelfareMatrix } from "@/components/welfare-matrix";
 import { BudgetImpact } from "@/components/budget-impact";
 import { KeyHighlights } from "@/components/key-highlights";
 import { Accountability } from "@/components/accountability";
+import { useI18n } from "@/lib/i18n";
 
 function SectionLabel({ number, title }: { number: string; title: string }) {
   return (
@@ -24,53 +27,55 @@ function SectionLabel({ number, title }: { number: string; title: string }) {
 }
 
 export default function Home() {
+  const { t } = useI18n();
+
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <Header />
 
       <div className="mt-10 space-y-12">
         <section>
-          <SectionLabel number="01" title="Overview" />
+          <SectionLabel number="01" title={t.sections.overview} />
           <PartyOverview />
         </section>
 
         <section>
-          <SectionLabel number="02" title="Analyst Scores" />
+          <SectionLabel number="02" title={t.sections.analystScores} />
           <AnalystScores />
         </section>
 
         <section>
-          <SectionLabel number="03" title="Accountability & Track Record" />
+          <SectionLabel number="03" title={t.sections.accountability} />
           <Accountability />
         </section>
 
         <section>
-          <SectionLabel number="04" title="Freebie Comparison" />
+          <SectionLabel number="04" title={t.sections.freebieComparison} />
           <FreebieComparison />
         </section>
 
         <section>
-          <SectionLabel number="05" title="Cost Estimation" />
+          <SectionLabel number="05" title={t.sections.costEstimation} />
           <CostEstimation />
         </section>
 
         <section>
-          <SectionLabel number="06" title="Category Breakdown" />
+          <SectionLabel number="06" title={t.sections.categoryBreakdown} />
           <CategoryRadar />
         </section>
 
         <section>
-          <SectionLabel number="07" title="Welfare Coverage" />
+          <SectionLabel number="07" title={t.sections.welfareCoverage} />
           <WelfareMatrix />
         </section>
 
         <section>
-          <SectionLabel number="08" title="Budget Impact" />
+          <SectionLabel number="08" title={t.sections.budgetImpact} />
           <BudgetImpact />
         </section>
 
         <section>
-          <SectionLabel number="09" title="Highlights" />
+          <SectionLabel number="09" title={t.sections.highlights} />
           <KeyHighlights />
         </section>
       </div>
@@ -79,30 +84,27 @@ export default function Home() {
         <div className="flex flex-col sm:flex-row justify-between gap-4 text-xs text-stone-500">
           <div>
             <p className="font-semibold text-stone-700">
-              2026 Tamil Nadu Election Manifesto Comparison
+              {t.footer.title}
             </p>
             <p className="mt-1">
-              Analysis based on official party manifestos. Cost estimates are
-              approximate and based on publicly available demographic and fiscal
-              data. Criminal cases data from ADR (Association for Democratic
-              Reforms).
+              {t.footer.analysisNote}
             </p>
             <p className="mt-2 text-stone-400">
-              Available in English. Tamil translation coming soon.
+              {t.footer.languageNote}
             </p>
           </div>
           <div className="text-right">
             <p>
-              Sources:{" "}
+              {t.footer.sources}{" "}
               <span className="font-mono">dmk.in</span> |{" "}
               <span className="font-mono">aiadmk.com</span> |{" "}
               <span className="font-mono">makkalarasu.in</span>
             </p>
             <p className="mt-1">
-              TN Budget FY25: Rs. 4.5L cr | GDP: Rs. 25L cr | Pop: 8 cr
+              {t.footer.fiscalData}
             </p>
             <p className="mt-1">
-              Data: ADR, ED, CBI, News reports
+              {t.footer.dataSource}
             </p>
           </div>
         </div>

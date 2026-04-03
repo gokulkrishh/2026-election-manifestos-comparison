@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Outfit, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Outfit, Geist_Mono, Noto_Sans_Tamil } from "next/font/google";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -17,6 +18,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const notoSansTamil = Noto_Sans_Tamil({
+  variable: "--font-tamil",
+  subsets: ["tamil"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "2026 TN Election Manifesto Comparison",
   description:
@@ -30,11 +37,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${playfair.variable} ${outfit.variable} ${geistMono.variable} antialiased`}
+      lang="ta"
+      className={`${playfair.variable} ${outfit.variable} ${geistMono.variable} ${notoSansTamil.variable} antialiased`}
     >
       <body className="min-h-screen bg-stone-50 font-sans text-stone-900">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
